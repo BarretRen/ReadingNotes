@@ -1,7 +1,6 @@
 # Summary
 - [README](../README.md)
 # 杂烩
-- [archlinux WSL安装](./杂烩/archlinux_wsl.md)
 - [批量下载语雀知识库文档](./杂烩/批量下载语雀知识库文档.md)
 - [markdown自定义样式](./杂烩/markdown自定义样式.md)
 - [Putty的ColorTheme分享](./杂烩/Putty的ColorTheme分享.md)
@@ -9,6 +8,10 @@
 - [如何更新fork的repo](./杂烩/如何更新fork的repo.md)
 - [一次难忘的宏定义debug](./杂烩/一次难忘的宏定义debug.md)
 - [一张图弄明白开源协议](./杂烩/一张图弄明白开源协议.md)
+- [debian_issues](./杂烩/debian_issues.md)
+- [fedora_issues](./杂烩/fedora_issues.md)
+- [rime安装配置](./杂烩/rime安装配置.md)
+- [virtualbox_skills](./杂烩/virtualbox_skills.md)
 # 闲书笔记
 - [网络文摘](./闲书笔记/网络文摘.md)
 - [低水平勤奋陷阱](./闲书笔记/低水平勤奋陷阱.md)
@@ -16,6 +19,8 @@
 - [阿里工程师的自我修养](./闲书笔记/阿里工程师的自我修养.md)
 - [程序员的职业素养](./闲书笔记/程序员的职业素养.md)
 - [高效能人士的七个习惯](./闲书笔记/高效能人士的七个习惯.md)
+- [五十音记忆法](./闲书笔记/五十音记忆法.md)
+- [链接器和加载器](./闲书笔记/链接器和加载器.md)
 # 敏捷项目管理
 - [敏捷宣言](./敏捷管理/敏捷宣言.md)
 - [人月神话](./敏捷管理/人月神话.md)
