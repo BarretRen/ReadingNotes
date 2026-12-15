@@ -2,9 +2,6 @@
 - [README](../README.md)
 # 杂烩
 - [批量下载语雀知识库文档](./杂烩/批量下载语雀知识库文档.md)
-- [markdown自定义样式](./杂烩/markdown自定义样式.md)
-- [Putty的ColorTheme分享](./杂烩/Putty的ColorTheme分享.md)
-- [Vim折叠方式和卡顿](./杂烩/Vim折叠方式和卡顿.md)
 - [如何更新fork的repo](./杂烩/如何更新fork的repo.md)
 - [一次难忘的宏定义debug](./杂烩/一次难忘的宏定义debug.md)
 - [一张图弄明白开源协议](./杂烩/一张图弄明白开源协议.md)
