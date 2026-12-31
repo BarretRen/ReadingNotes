@@ -8,7 +8,7 @@
 - [debian_issues](./杂烩/debian_issues.md)
 - [fedora_issues](./杂烩/fedora_issues.md)
 - [rime安装配置](./杂烩/rime安装配置.md)
-- [virtualbox_skills](./杂烩/virtualbox_skills.md)
+- [虚拟机skills](./杂烩/vm_skills.md)
 # 闲书笔记
 - [网络文摘](./闲书笔记/older/网络文摘.md)
 - [低水平勤奋陷阱](./闲书笔记/older/低水平勤奋陷阱.md)

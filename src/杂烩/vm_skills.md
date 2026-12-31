@@ -1,4 +1,4 @@
-# 回收 VDI 磁盘空间
+# 回收虚拟机磁盘空间
 
 1. 删除虚拟机快照
 1. linux 虚拟机中执行：
@@ -9,13 +9,11 @@ sudo rm -f /empty
 sudo shutdown now
 ```
 
-3. 在宿主机上, 用如下命令压缩 vdi 磁盘文件:
+3. 在宿主机上, 压缩磁盘文件
+   1. virtualbox用如下命令压缩 vdi 磁盘文件: `VBoxManage.exe modifymedium disk "d:\VMs\your_vid_filename.vdi" --compact`
+   1. vmware在虚拟机磁盘设置中点击**compact**
 
-```
-VBoxManage.exe modifymedium disk "d:\VMs\your_vid_filename.vdi" --compact
-```
-
-# 后台开关虚拟机
+# virtualbox后台开关虚拟机
 
 ```bash
 VBoxManage.exe startvm Debian --type headless
@@ -44,7 +42,7 @@ pause
 
 # 调整磁盘大小
 
-virtualbox 扩展磁盘的大小。之后进入虚拟机进行如下操作：
+virtualbox或vmware扩展磁盘的大小。之后进入虚拟机进行如下操作：
 
 ## 确认磁盘和分区状态
 
@@ -146,3 +144,19 @@ sudo e2fsck -f /dev/sda4
 # 然后调整文件系统大小，让它占用分区上的所有空间
 sudo resize2fs /dev/sda4
 ```
+
+# VBS开启下vmware提升性能
+
+正常情况下 VMware Workstation 用自己的内核态 hypervisor（VMM）直接驱动 CPU 的 VT-x/EPT。
+但当 Windows 开启 Hyper-V / VBS 后，Ring-0 的虚拟化控制权被微软的 Hyper-V 独占，VMware 进不了内核态，只能退而求其次：在用户态通过 Windows Hypervisor Platform (WHPX) API 跑监视器——这就是 ULM 模式。
+
+在 ULM 模式下创建虚拟机分区时，默认会启用一批 CPU 侧信道漏洞的 hypervisor 层缓解措施（Spectre v2 的 IBRS/IBPB、L1TF、MDS 等）。这些缓解的代价是：每次 VM exit/entry（世界切换）都要做分支预测器隔离/冲刷之类的屏障操作。
+
+在虚拟机vmx配置文件中添加`ulm.disableMitigations = "TRUE"`就是让 ULM 建虚拟处理器时不启用这些缓解，砍掉每次世界切换的固定开销。
+
+## 强制关闭vbs
+
+使用微软官方的DG Readiness Tool可以直接关掉vbs虚拟化防护, 比自己折腾要省劲
+
+- link：https://www.microsoft.com/en-us/download/details.aspx?id=53337
+- 命令：`.\DG_Readiness_Tool_v3.6.ps1 -Disable -AutoReboot`
